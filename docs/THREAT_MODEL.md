@@ -92,8 +92,10 @@ service-delivery binding is a separate problem (see §5).
 1. **x402 auth-entry verification** — decode the Soroban invoke ops from the
    settlement tx and confirm the authorization entry matches the claimed
    invoice (asset, amount, from, to) — closes A8.
-2. **MPP signedHash verification** — verify the credential signature binds the
-   claimed tx hash and that the from-account matches — closes B2/B3.
+2. **MPP signedHash verification** ✓ DONE — Ed25519 `sourceSignature` over
+   `{challenge.id}:{hash}` verified against the from-account key (matching
+   stellar-mpp-sdk v0.7 hardening), challenge binding, replay store, and
+   refusal of legacy unsigned push by default — closes B2/B3.
 3. **Channel probes** — verify one-way-channel deposit/close state for MPP
    sessions — closes B4.
 4. **Service-delivery binding** — optional: on-chain attestation registry
