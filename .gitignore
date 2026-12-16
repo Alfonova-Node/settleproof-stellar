@@ -1,0 +1,4 @@
+.secrets_testnet.json
+__pycache__/
+*.pyc
+.venv/
