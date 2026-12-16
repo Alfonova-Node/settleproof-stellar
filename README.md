@@ -59,6 +59,13 @@ x402/MPP rails:
 | Soroban: wrong SAC contract | FAIL |
 | Soroban: payer mismatch | FAIL |
 | Soroban: ghost tx | UNRESOLVED |
+| **MPP push signedHash** | |
+| honest credential | PASS |
+| wrong signer key | FAIL |
+| tampered challenge id | FAIL |
+| tampered tx hash | FAIL |
+| replayed credential | FAIL |
+| legacy unsigned push | refused |
 
 ## Quick start
 
@@ -82,6 +89,10 @@ print(v.verdict, v.checks)
 ## Roadmap (hackathon scope)
 
 - [x] core settlement verifier (amount / asset / payee / payer / memo / replay)
+- [x] MPP push-mode `signedHash` verification — Ed25519 `sourceSignature` over
+      `{challenge.id}:{hash}` verified against the key controlling the on-chain
+      transfer's `from` (matches stellar-mpp-sdk v0.7 hardening); replay store;
+      legacy unsigned hash push refused by default (`verify_push_settlement`)
 - [x] Soroban SAC transfer verification — decode x402-style invokeHostFunction
       settlements: contract, function, from/to/amount args + authorization
       entries (SOURCE_ACCOUNT creds), stroops-precise (`verify_soroban_settlement`)
