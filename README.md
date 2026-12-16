@@ -45,14 +45,20 @@ x402/MPP rails:
 
 | Vector | Result |
 |---|---|
+| **Classic payment ops** | |
 | honest claim | PASS |
 | inflated amount (claim 15.0, paid 1.5) | FAIL |
 | wrong payee | FAIL |
 | transaction not on ledger | UNRESOLVED |
 | malformed hash | FAIL |
+| **Soroban SAC invocations** | |
 | payer identity mismatch | FAIL |
 | memo mismatch | FAIL |
 | same tx claimed for two invoices | 2nd claim FAIL |
+| Soroban: inflated amount in claim | FAIL |
+| Soroban: wrong SAC contract | FAIL |
+| Soroban: payer mismatch | FAIL |
+| Soroban: ghost tx | UNRESOLVED |
 
 ## Quick start
 
@@ -76,7 +82,9 @@ print(v.verdict, v.checks)
 ## Roadmap (hackathon scope)
 
 - [x] core settlement verifier (amount / asset / payee / payer / memo / replay)
-- [ ] x402 auth-entry claim verification (Soroban authorization entries)
+- [x] Soroban SAC transfer verification — decode x402-style invokeHostFunction
+      settlements: contract, function, from/to/amount args + authorization
+      entries (SOURCE_ACCOUNT creds), stroops-precise (`verify_soroban_settlement`)
 - [ ] MPP signedHash credential verification
 - [ ] threat model of x402/MPP settlement paths (facilitator SPOF, channel close)
 - [ ] live demo: x402 seller on Stellar testnet with SettleProof integration
